@@ -107,9 +107,13 @@ class MainViewModel: ViewModel() {
                             return@use
                         }
 
-                        throw IllegalStateException("Download timed out. Status: $status, Reason: $reason")
+                        _downloadStatus.update { DownloadStatus.Failed("Download timed out. Status: $status, Reason: $reason") }
+                        return@launch
+                        //throw IllegalStateException("Download timed out. Status: $status, Reason: $reason")
                     } else {
-                        throw IllegalStateException("Download timed out. Cursor empty.")
+                        _downloadStatus.update { DownloadStatus.Failed("Download timed out. Cursor empty.") }
+                        return@launch
+                        //throw IllegalStateException("Download timed out. Cursor empty.")
                     }
                 }
             }
